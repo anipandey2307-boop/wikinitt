@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WikiNitt | Interactive Campus Map</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #9B2226;
+            --off-white: #F0E5D8;
+            --parchment: #EDDCD2;
+            --soft-blue: #CD7F32;
+            --deep-maroon: #6A2C2E;
+            --gold: #FFD700;
+        }
+
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--deep-maroon); }
+        ::-webkit-scrollbar-thumb {
+            background: var(--soft-blue);
+            border: 3px solid var(--deep-maroon);
+            border-radius: 10px;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--primary-red);
+            font-family: 'Poppins', sans-serif;
+            color: var(--off-white);
+            overflow-x: hidden;
+        }
+
+        
+        .header-container {
+            position: absolute;
+            top: 25px; left: 30px;
+            z-index: 100;
+        }
+
+        .text-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            filter: drop-shadow(0px 0px 8px rgba(0,0,0,0.5));
+        }
+        .logo-wiki { 
+            color: #FFFFFF; 
+        }
+        .logo-nitt { 
+            color: var(--gold); 
+            /* Added a futuristic neon-style glow */
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.2);
+        }
+
+        .hero {
+            height: 40vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--primary-red) 0%, var(--deep-maroon) 100%);
+        }
+
+         .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem; margin: 0;
+            text-shadow: 3px 3px 0px var(--deep-maroon);
+        }
+
+
+        .content-section {
+            background-color: var(--parchment);
+            padding: 40px 20px;
+            display: flex; flex-direction: column; align-items: center;
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 1100px;
+            height: 500px;
+            border: 30px double var(--deep-maroon);
+            box-shadow: 15px 15px 0px var(--soft-blue);
+            margin-bottom: 30px;
+            background: #6A2C2E;
+        }
+
+        iframe { width: 100%; height: 100%; border: none; }
+
+        .nav-menu { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+
+        .dropdown { position: relative; display: inline-block; }
+
+        .dropbtn {
+            background: var(--primary-red);
+            border: none; color: var(--off-white);
+            padding: 12px 20px; font-weight: 600;
+            text-transform: uppercase; cursor: pointer;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .dropbtn:hover { background: var(--soft-blue); color: var(--deep-maroon); }
+
+        .dropdown-content {
+            display: none; position: absolute;
+            background-color: var(--off-white);
+            min-width: 200px; z-index: 100;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            max-height: 300px; overflow-y: auto;
+        }
+
+        .dropdown-content a {
+            color: var(--deep-maroon);
+            padding: 10px 15px; text-decoration: none;
+            display: block; font-size: 0.85rem;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+
+        .dropdown-content a:hover { background-color: var(--soft-blue); }
+
+        .dropdown:hover .dropdown-content { display: block; }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <div class="text-logo">
+            <span class="logo-wiki">Wiki</span><span class="logo-nitt">Nitt</span>
+        </div>
+    </div>
+
+    <header class="hero">
+        <h1>NIT Tiruchirappalli</h1>
+        <p style="letter-spacing: 5px; color: var(--soft-blue); font-family: 'Orbitron'; font-size: 0.8rem;">CAMPUS NAVIGATOR</p>
+    </header>
+
+    <section class="content-section">
+        <nav class="nav-menu">
+            <div class="dropdown">
+                <button class="dropbtn">Departments</button>
+                <div class="dropdown-content">
+                    <a onclick="locate('Architecture')">DEPARTMENT OF ARCHITECTURE</a>
+                    <a onclick="locate('Chemistry')">DEPARTMENT OF CHEMISTRY</a>
+                    <a onclick="locate('Physics')">DEPARTMENT OF PHYSICS</a>
+                    <a onclick="locate('Chemical Engineering')">DEPARTMENT OF CHEMICAL ENGINEERING</a>
+                    <a onclick="locate('Civil Engineering')">DEPARTMENT OF CIVIL ENGINEERING</a>
+                    <a onclick="locate('Computer Applications')">DEPARTMENT OF COMPUTER APPLICATIONS</a>
+                    <a onclick="locate('Computer Science')">DEPARTMENT OF COMPUTER SCIENCE AND ENGINEERING</a>
+                    <a onclick="locate('EEE')">DEPARTMENT OF ELECTRICAL AND ELECTRONICS ENGINEERING</a>
+                    <a onclick="locate('ECE')">DEPARTMENT OF ELECTRONICS AND COMMUNICATION ENGINEERING</a>
+                    <a onclick="locate('Energy and Environment')">DEPARTMENT OF ENERGY AND ENVIRONMENT ENGINEERING</a>
+                    <a onclick="locate('Humanities')">DEPARTMENT OF HUMANITIES AND SOCIAL SCIENCES</a>
+                    <a onclick="locate('ICE')">DEPARTMENT OF INSTRUMENTATION AND CONTROL ENGINEERING</a>
+                    <a onclick="locate('Management Studies')">DEPARTMENT OF MANAGEMENT STUDIES</a>
+                    <a onclick="locate('Mathematics')">DEPARTMENT OF MATHEMATICS</a>
+                    <a onclick="locate('Mechanical Engineering')">DEPARTMENT OF MECHANICAL ENGINEERING</a>
+                    <a onclick="locate('Metallurgical Engineering')">DEPARTMENT OF METALLURGICAL AND MATERIALS ENGINEERING</a>
+                    <a onclick="locate('Production Engineering')">DEPARTMENT OF PRODUCTION ENGINEERING</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">Student Residences</button>
+                <div class="dropdown-content">
+                    <a onclick="locate('Garnet Hostel NIT Trichy')">GARNET - A / B</a>
+                    <a onclick="locate('Agate Hostel NIT Trichy')">AGATE</a>
+                    <a onclick="locate('Beryl Hostel NIT Trichy')">BERYL</a>
+                    <a onclick="locate('Diamond Hostel NIT Trichy')">DIAMOND</a>
+                    <a onclick="locate('Jasper Hostel NIT Trichy')">JASPER</a>
+                    <a onclick="locate('Amethyst Hostel NIT Trichy')">AMETHYST</a>
+                    <a onclick="locate('Emerald Hostel NIT Trichy')">EMERALD</a>
+                    <a onclick="locate('Opal Hostel NIT Trichy')">OPAL</a>
+                    <a onclick="locate('Aquamarine Hostel NIT Trichy')">AQUAMARINE A / B</a>
+                </div>
+            </div>
+            
+            <div class="dropdown">
+                <button class="dropbtn">Food & Dining</button>
+                <div class="dropdown-content">
+                    <a onclick="locate('Dominos Pizza NIT Trichy')">DOMINOS</a>
+                    <a onclick="locate('Cafe Coffee Day NIT Trichy')">CAFE COFFEE DAY</a>
+                    <a onclick="locate('Anjappar NIT Trichy')">ANJAPPAR</a>
+                    <a onclick="locate('Lassi Shop NIT Trichy')">LASSI SHOP</a>
+                    <a onclick="locate('2K Juice NIT Trichy')">2K JUICE</a>
+                    <a onclick="locate('Sara Foods NIT Trichy')">SARA FOODS</a>
+                    <a onclick="locate('Billy Nits NIT Trichy')">BILLY NITS</a>
+                    <a onclick="locate('Classic Foods NIT Trichy')">CLASSIC FOODS</a>
+                    <a onclick="locate('Bru Stall NIT Trichy')">BRU STALL</a>
+                    <a onclick="locate('Tasty Chaat Khazana NIT Trichy')">TASTY CHAAT KHAZANA</a>
+                    <a onclick="locate('KGF Aqua Canteen NIT Trichy')">KGF AQUA CANTEEN</a>
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <button class="dropbtn">Mess</button>
+                <div class="dropdown-content">
+                    <a onclick="locate('Mega Mess 1 NIT Trichy')">MEGA MESS 1</a>
+                    <a onclick="locate('Mega Mess 2 NIT Trichy')">MEGA MESS 2</a>
+                    <a onclick="locate('Kailash Mess NIT Trichy')">KAILASH MESS</a>
+                    <a onclick="locate('A Mess NIT Trichy')">A MESS</a>
+                    <a onclick="locate('Annapurna Mess NIT Trichy')">ANNAPURNA</a>
+                    <a onclick="locate('Sabari Mess NIT Trichy')">SABARI</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="map-container">
+            <iframe 
+                id="campusMap"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15655.845423871413!2d78.803875!3d10.7589!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3baa8d47758e1af1%3A0x1301f27464010!2sNational%20Institute%20of%20Technology%20Tiruchirappalli!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" 
+                allowfullscreen="">
+            </iframe>
+        </div>
+    </section>
+
+    <script>
+        const locations = {
+            'Architecture': '10.76057,78.80993',
+            'Chemistry': '10.76115,78.80849',
+            'Physics': '10.76118,78.80890',
+            'Chemical Engineering': '10.759103,78.811655',
+            'Civil Engineering': '10.759245,78.817268',
+            'Computer Applications': '10.759955,78.818103',
+            'Computer Science': '10.759858,78.818135',
+            'EEE': '10.758980,78.814659',
+            'ECE': '10.761016,78.816889',
+            'Energy and Environment': '10.760313,78.812475',
+            'Humanities': '10.760117,78.817462',
+            'ICE': '10.760880,78.818069',
+            'Management Studies': '10.761932,78.816853',
+            'Mathematics': '10.760104,78.817433',
+            'Mechanical Engineering': '10.759691,78.815504',
+            'Metallurgical Engineering': '10.759132,78.816180',
+            'Production Engineering': '10.761370,78.816030',
+
+            'Garnet Hostel NIT Trichy': '10.762837,78.811565',
+            'Agate Hostel NIT Trichy': '10.7620,78.8140',
+            'Beryl Hostel NIT Trichy': '10.7625,78.8135',
+            'Diamond Hostel NIT Trichy': '10.763239,78.814373',
+            'Jasper Hostel NIT Trichy': '10.762517,78.817470',
+            'Amethyst Hostel NIT Trichy': '10.766739,78.814493',
+            'Emerald Hostel NIT Trichy': '10.769354,78.818350',
+            'Opal Hostel NIT Trichy': '10.757628,78.821796',
+            'Aquamarine Hostel NIT Trichy': '10.767994,78.818430',
+
+            'Dominos Pizza NIT Trichy': '10.756046,78.815966',
+            'Cafe Coffee Day NIT Trichy': '10.756197,78.815702',
+            'Anjappar NIT Trichy': '10.761480,78.818903',
+            'Lassi Shop NIT Trichy': '10.761784,78.814685',
+            '2K Juice NIT Trichy': '10.761468,78.818754',
+            'Sara Foods NIT Trichy': '10.764908,78.815296',
+            'Billy Nits NIT Trichy': '10.7625,78.8170',
+            'Classic Foods NIT Trichy': '10.760407,78.813878',
+            'Bru Stall NIT Trichy': '10.764127,78.815459',
+            'Tasty Chaat Khazana NIT Trichy': '10.7640,78.8155',
+            'KGF Aqua Canteen NIT Trichy': '10.767831,78.817815',
+
+            'Mega Mess 1 NIT Trichy': '10.766011, 78.815547',
+            'Mega Mess 2 NIT Trichy': '10.764585, 78.812719',
+            'Kailash Mess NIT Trichy': '10.762679, 78.812152',
+            'A Mess NIT Trichy': '10.762354, 78.812545',
+            'Annapurna Mess NIT Trichy': '10.767780, 78.812952',
+            'Sabari Mess NIT Trichy': '10.767868, 78.817561'
+        };
+
+        function locate(placeName) {
+            const mapFrame = document.getElementById('campusMap');
+            if (locations[placeName]) {
+                const coords = locations[placeName];
+                mapFrame.src = `https://maps.google.com/maps?q=${coords}&hl=en&z=18&output=embed`;
+            } else {
+                const query = encodeURIComponent("National Institute of Technology Tiruchirappalli");
+                mapFrame.src = `https://maps.google.com/maps?q=${query}&hl=en&z=17&output=embed`;
+            }
+        }
+    </script>
+</body>
+</html>
